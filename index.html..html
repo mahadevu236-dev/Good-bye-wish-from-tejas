@@ -1,0 +1,795 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+
+<title>Forever School Memories ❤️</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background:#f5f7fc;
+    color:#253650;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+html {scroll-behavior:smooth;}
+
+header {
+    background:linear-gradient(135deg,#14213d,#315d8c,#6889ae);
+    color:white;
+    padding:75px 18px 55px;
+    border-radius:0 0 35px 35px;
+}
+
+header .emoji {font-size:55px;}
+
+header h1 {
+    font-size:35px;
+    margin:18px 0;
+}
+
+header p {
+    line-height:1.8;
+    font-size:16px;
+}
+
+section {padding:42px 15px;}
+
+h2 {
+    color:#244b78;
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.subtitle {
+    color:#738096;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+
+button {
+    border:none;
+    border-radius:30px;
+    padding:13px 22px;
+    margin:8px 4px;
+    font-size:14px;
+    font-weight:bold;
+    background:#e9b34f;
+    color:#172b4d;
+    cursor:pointer;
+}
+
+button:active {transform:scale(.96);}
+
+.main-btn {
+    background:#f2b94b;
+    color:#172b4d;
+    margin-top:20px;
+}
+
+.card {
+    background:white;
+    padding:25px 20px;
+    border-radius:20px;
+    max-width:650px;
+    margin:18px auto;
+    box-shadow:0 5px 20px #203d6415;
+    line-height:1.9;
+}
+
+.teacher-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    max-width:750px;
+    margin:auto;
+}
+
+.teacher {
+    background:white;
+    padding:20px 12px;
+    border-radius:18px;
+    box-shadow:0 5px 18px #203d6415;
+}
+
+.teacher .icon {font-size:35px;}
+
+.teacher h3 {
+    color:#244b78;
+    font-size:17px;
+    margin:10px 0;
+}
+
+.teacher p {
+    font-size:13px;
+    line-height:1.6;
+    color:#69778c;
+}
+
+.surprise {
+    display:none;
+    background:#fff3d8;
+    padding:15px;
+    border-radius:14px;
+    margin-top:12px;
+    font-size:14px;
+    line-height:1.8;
+    color:#604b2b;
+}
+
+.memory {
+    max-width:600px;
+    margin:14px auto;
+    padding:20px;
+    background:white;
+    border-left:5px solid #e9b34f;
+    border-radius:14px;
+    text-align:left;
+    line-height:1.8;
+}
+
+.upload-label {
+    display:inline-block;
+    padding:15px 25px;
+    background:#244b78;
+    color:white;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:12px;
+}
+
+input[type=file] {display:none;}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    max-width:800px;
+    margin:25px auto;
+}
+
+.photo {
+    background:white;
+    padding:8px;
+    border-radius:15px;
+    box-shadow:0 4px 15px #0001;
+    min-width:0;
+}
+
+.photo img {
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.photo p {
+    padding:9px 2px;
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.photo button {
+    background:#d9534f;
+    color:white;
+    padding:8px 12px;
+    font-size:12px;
+}
+
+#surpriseAll {
+    display:none;
+    background:#fff3d8;
+    padding:20px;
+    border-radius:15px;
+    max-width:600px;
+    margin:20px auto;
+    line-height:1.9;
+}
+
+footer {
+    background:#14213d;
+    color:white;
+    padding:35px 15px;
+    line-height:2;
+    border-radius:25px 25px 0 0;
+}
+
+#confetti {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:100;
+}
+
+@media(max-width:400px) {
+    header h1 {font-size:28px;}
+    .teacher-grid {gap:9px;}
+    .teacher {padding:16px 8px;}
+    .teacher h3 {font-size:15px;}
+    .photo img {height:135px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- WELCOME -->
+
+<header>
+    <div class="emoji">🎓🏫❤️</div>
+
+    <h1>Goodbye School!</h1>
+
+    <p>
+        One School... Thousands of Memories...<br>
+        Amazing Teachers... Beautiful Friends...<br>
+        Memories That Last Forever! ❤️
+    </p>
+
+    <button class="main-btn" onclick="celebrate()">
+        🎉 Celebrate Our Journey
+    </button>
+</header>
+
+<!-- INTRODUCTION -->
+
+<section>
+    <h2>💌 A Letter To Our School</h2>
+
+    <div class="card">
+        Dear School,
+
+        <br><br>
+
+        You gave us a place to learn, friends to laugh with,
+        teachers to guide us and memories to treasure.
+
+        We entered your gates as little students,
+        but we are leaving with countless experiences.
+
+        <br><br>
+
+        We will miss our classrooms, morning assemblies,
+        lunch breaks, playgrounds and every little moment.
+
+        <br><br>
+
+        We are changing our classrooms, not forgetting our memories.
+
+        <br><br>
+
+        <b>Thank You For Everything, Our Beloved School! ❤️</b>
+    </div>
+</section>
+
+<!-- TEACHERS -->
+
+<section>
+    <h2>🙏 Our Respected Teachers</h2>
+
+    <p class="subtitle">
+        Every teacher gave us something special.
+        Tap each button to open a surprise message! 💌
+    </p>
+
+    <div class="teacher-grid">
+
+        <div class="teacher">
+            <div class="icon">🌍</div>
+            <h3>Social Sir</h3>
+            <p>Jeevan Prasad Sir</p>
+            <button onclick="showMessage(0)">Open Surprise 💌</button>
+            <div class="surprise" id="msg0">
+                Dear Jeevan Prasad Sir ❤️<br>
+                Thank you for teaching us about the world
+                and helping us understand life.
+                Your lessons and guidance will always
+                remain in our memories.
+                We will miss you, Sir! 🙏
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">👩‍🏫</div>
+            <h3>HM</h3>
+            <p>Vishalakshi Mam</p>
+            <button onclick="showMessage(1)">Open Surprise 💌</button>
+            <div class="surprise" id="msg1">
+                Dear Vishalakshi Mam ❤️<br>
+                Thank you for leading our school
+                and guiding us in the right direction.
+                Your care, support and encouragement
+                mean so much to us.
+                We will always respect you, Mam! 🌹
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">🔬</div>
+            <h3>Science Mam</h3>
+            <p>Lata Mam</p>
+            <button onclick="showMessage(2)">Open Surprise 💌</button>
+            <div class="surprise" id="msg2">
+                Dear Lata Mam ❤️<br>
+                Thank you for making science interesting
+                and teaching us to stay curious.
+                Every experiment and lesson has
+                become a beautiful memory.
+                We will miss you, Mam! 🥹
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">📖</div>
+            <h3>English Miss</h3>
+            <p>Shashikala Miss</p>
+            <button onclick="showMessage(3)">Open Surprise 💌</button>
+            <div class="surprise" id="msg3">
+                Dear Shashikala Miss ❤️<br>
+                Thank you for teaching us words,
+                confidence and communication.
+                Your classes have given us
+                knowledge that we will carry forever.
+                Thank you so much, Miss! 🌸
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">💻</div>
+            <h3>Computer Sir</h3>
+            <p>Prabhakar Sir</p>
+            <button onclick="showMessage(4)">Open Surprise 💌</button>
+            <div class="surprise" id="msg4">
+                Dear Prabhakar Sir ❤️<br>
+                Thank you for introducing us to
+                the world of computers and technology.
+                We will remember every lesson,
+                every practical class and your guidance.
+                Thank you, Sir! 💻
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">🌺</div>
+            <h3>Kannada Miss</h3>
+            <p>Our Kannada Teacher</p>
+            <button onclick="showMessage(5)">Open Surprise 💌</button>
+            <div class="surprise" id="msg5">
+                Dear Kannada Miss ❤️<br>
+                Thank you for teaching us our beautiful
+                language and its wonderful literature.
+                Your lessons will always stay
+                close to our hearts.
+                Dhanyavadagalu, Miss! 🙏
+            </div>
+        </div>
+
+        <div class="teacher">
+            <div class="icon">🌷</div>
+            <h3>Hindi Miss</h3>
+            <p>Our Hindi Teacher</p>
+            <button onclick="showMessage(6)">Open Surprise 💌</button>
+            <div class="surprise" id="msg6">
+                Dear Hindi Miss ❤️<br>
+                Thank you for your patience,
+                encouragement and every lesson.
+                You helped us learn a new language
+                and gain new knowledge.
+                Bahut Bahut Dhanyavaad, Miss! 🌹
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EVERYONE SURPRISE -->
+
+<section>
+    <h2>🎁 A Surprise For All Teachers</h2>
+
+    <div class="card">
+        <p>
+            We have one final surprise for all
+            our beloved teachers!
+        </p>
+
+        <button onclick="showAll()">
+            🎁 Open Everyone's Surprise
+        </button>
+
+        <div id="surpriseAll">
+            <h3>❤️ Dear All Our Teachers ❤️</h3>
+
+            You were the reason behind many of our smiles.
+
+            You corrected us when we made mistakes,
+            encouraged us when we felt nervous,
+            and celebrated our little achievements.
+
+            We might forget some chapters in our books,
+            but we will never forget the lessons
+            you taught us in life.
+
+            <br><br>
+
+            One day we may become successful,
+            but a part of that success will always
+            belong to you.
+
+            <br><br>
+
+            <b>
+                Thank You For Being Our Teachers!<br>
+                We Love And Respect You Always! 🙏❤️
+            </b>
+
+            <br><br>
+            <button onclick="celebrate()">🎊 Celebration!</button>
+        </div>
+    </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section>
+    <h2>🏫 Our Unforgettable Memories</h2>
+
+    <div class="memory">
+        <h3>📚 First Day</h3>
+        New faces, new friends and the beginning
+        of a beautiful journey.
+    </div>
+
+    <div class="memory">
+        <h3>😂 Classroom Fun</h3>
+        Funny moments, little jokes and unforgettable
+        laughter with friends.
+    </div>
+
+    <div class="memory">
+        <h3>⚽ School Activities</h3>
+        Sports, cultural events, celebrations
+        and wonderful experiences.
+    </div>
+
+    <div class="memory">
+        <h3>🥹 Last Day</h3>
+        A day full of emotions, gratitude and
+        memories we will never forget.
+    </div>
+</section>
+
+<!-- PHOTO ALBUM -->
+
+<section>
+    <h2>📸 Our Forever Photo Album</h2>
+
+    <p class="subtitle">
+        Your memories deserve a special place.<br>
+        Add new school photos whenever you want! ❤️
+    </p>
+
+    <label class="upload-label" for="photoInput">
+        📷 + Add Photos From Gallery
+    </label>
+
+    <input
+        type="file"
+        id="photoInput"
+        accept="image/*"
+        multiple
+    >
+
+    <p id="photoCount">0 Photos Added</p>
+
+    <div class="gallery" id="gallery"></div>
+
+    <p id="emptyMessage" style="color:#8792a5;padding:20px">
+        🌸 No photos yet. Start adding your memories!
+    </p>
+</section>
+
+<!-- LAST MESSAGE -->
+
+<section>
+    <h2>♾️ This Is Not The End</h2>
+
+    <div class="card">
+        We are leaving the school, not the memories.
+
+        <br><br>
+
+        The classrooms may become empty,
+        but our hearts will always be full
+        of beautiful moments.
+
+        <br><br>
+
+        To our teachers, friends and school:
+
+        <br><br>
+
+        <b>YOU WILL ALWAYS BE SPECIAL TO US! ❤️</b>
+
+        <br><br>
+
+        <button onclick="celebrate()">
+            🎓 One Last Celebration
+        </button>
+    </div>
+</section>
+
+<footer>
+    <h2 style="color:#f5c96e">🎓 Goodbye School ❤️</h2>
+
+    <p>Thank You Dear Teachers 🙏</p>
+
+    <p>Our School, Our Friends, Our Memories ♾️</p>
+
+    <p>Made With Love By Your Students ❤️</p>
+</footer>
+
+
+<script>
+
+// CONFETTI
+
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+let pieces=[];
+
+function resizeCanvas(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+function celebrate(){
+
+    for(let i=0;i<150;i++){
+
+        pieces.push({
+            x:Math.random()*canvas.width,
+            y:-20,
+            size:Math.random()*8+3,
+            speed:Math.random()*4+2,
+            color:[
+                "#ffcc00",
+                "#ff4f87",
+                "#ffffff",
+                "#45b7d1",
+                "#a855f7"
+            ][Math.floor(Math.random()*5)]
+        });
+    }
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach((p,i)=>{
+
+        p.y+=p.speed;
+
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+
+        if(p.y>canvas.height+20){
+            pieces.splice(i,1);
+        }
+
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+
+// TEACHER SURPRISE MESSAGES
+
+function showMessage(number){
+
+    const message=document.getElementById("msg"+number);
+
+    if(message.style.display==="block"){
+        message.style.display="none";
+    }else{
+        message.style.display="block";
+        celebrate();
+    }
+}
+
+
+// EVERYONE SURPRISE
+
+function showAll(){
+
+    const box=document.getElementById("surpriseAll");
+
+    box.style.display="block";
+
+    celebrate();
+
+    box.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+
+// PHOTO ALBUM
+
+const photoInput=document.getElementById("photoInput");
+const gallery=document.getElementById("gallery");
+const photoCount=document.getElementById("photoCount");
+const emptyMessage=document.getElementById("emptyMessage");
+
+let photos=[];
+
+function loadPhotos(){
+
+    try{
+        photos=JSON.parse(
+            localStorage.getItem("schoolMemoryPhotos")||"[]"
+        );
+
+        if(!Array.isArray(photos)) photos=[];
+
+    }catch(error){
+        photos=[];
+    }
+
+    displayPhotos();
+}
+
+function savePhotos(){
+
+    try{
+
+        localStorage.setItem(
+            "schoolMemoryPhotos",
+            JSON.stringify(photos)
+        );
+
+        return true;
+
+    }catch(error){
+
+        alert(
+            "Storage is full! Please remove some photos and try again."
+        );
+
+        return false;
+    }
+}
+
+photoInput.addEventListener("change",function(){
+
+    const files=Array.from(this.files);
+
+    files.forEach(file=>{
+
+        if(!file.type.startsWith("image/")) return;
+
+        const reader=new FileReader();
+
+        reader.onload=function(event){
+
+            const img=new Image();
+
+            img.onload=function(){
+
+                const maxWidth=900;
+
+                const scale=Math.min(1,maxWidth/img.width);
+
+                const temp=document.createElement("canvas");
+
+                temp.width=img.width*scale;
+                temp.height=img.height*scale;
+
+                const tempCtx=temp.getContext("2d");
+
+                tempCtx.drawImage(
+                    img,0,0,temp.width,temp.height
+                );
+
+                const compressed=temp.toDataURL(
+                    "image/jpeg",0.60
+                );
+
+                photos.push({
+                    src:compressed,
+                    caption:file.name.replace(/\.[^/.]+$/,"")
+                });
+
+                savePhotos();
+                displayPhotos();
+            };
+
+            img.src=event.target.result;
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+    this.value="";
+});
+
+function displayPhotos(){
+
+    gallery.innerHTML="";
+
+    photoCount.textContent=
+        photos.length+" Photos Added ❤️";
+
+    emptyMessage.style.display=
+        photos.length===0?"block":"none";
+
+    photos.forEach((photo,index)=>{
+
+        const item=document.createElement("div");
+
+        item.className="photo";
+
+        const img=document.createElement("img");
+
+        img.src=photo.src;
+        img.alt=photo.caption;
+
+        const caption=document.createElement("p");
+
+        caption.textContent=photo.caption;
+
+        const del=document.createElement("button");
+
+        del.textContent="Remove Photo";
+
+        del.onclick=function(){
+
+            if(confirm("Are you sure you want to remove this photo?")){
+
+                photos.splice(index,1);
+
+                savePhotos();
+
+                displayPhotos();
+            }
+        };
+
+        item.appendChild(img);
+        item.appendChild(caption);
+        item.appendChild(del);
+
+        gallery.appendChild(item);
+    });
+}
+
+loadPhotos();
+
+</script>
+
+</body>
+</html>
